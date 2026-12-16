@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1f60b29178899b1d4149b0ec2c9510609d9068af01643ac98a3a27938fa09680 -->
+<!-- phil-dev source-sha256=9c11641d057279a121110cbb94a17841c021d16e34528aa9be42a0a2b032b92c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `tilttek/journal-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-16
+
+L'export de `JournalPrivacy` laisse de côté les blocs derrière un secret et
+leur champ `secret`, et `DbalJournalStore` peut refuser une lecture par `JournalConflict`. Elle exige `tilttek/journal`
+0.2.0-alpha.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/privacy-bundle` 0.6, la version mineure publiée le 2026-12-11, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- `DbalJournalStore` lit chaque bloc avec la séquence et la version de son entrée, dans la même requête, et relit — trois
+  fois au plus, `DbalJournalStore::READS` — quand les blocs appartiennent à une autre version que la ligne de l'entrée,
+  puis lève `JournalConflict` : un changement gardé entre les deux requêtes d'une lecture ne joint plus le public de
+  l'ancienne version aux blocs de la nouvelle, qu'un lecteur exclu par le nouveau public pourrait alors lire, sur une
+  connexion qui ne donne pas d'instantané (audit T-65). `entry()`, `entries()` et `authoredBy()` lisent ainsi.
+- L'export de `JournalPrivacy` laisse de côté tout bloc derrière un secret, avec son texte et sa source : le bundle ne
+  sait pas ce que sait le membre, et le meneur de jeu peut cacher un bloc à l'auteur de son entrée (audit T-47). Le
+  champ `secret` d'un bloc, toujours nul désormais, disparaît.
+- Exige `tilttek/journal` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `tilttek/player-knowledge` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.1-alpha - 2026-12-11
 
