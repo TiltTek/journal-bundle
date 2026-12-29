@@ -6,6 +6,19 @@ All notable changes to `tilttek/journal-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-29
+
+### Security
+
+- On MySQL and MariaDB, the entries of an author are no longer exported or erased with those of an author whose
+  identifier differs by final spaces only, which these databases ignore: the lengths are compared too. There is no
+  migration.
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
 ## 0.2.0-alpha - 2026-12-16
 
 The export of `JournalPrivacy` leaves out the blocks behind a secret and their

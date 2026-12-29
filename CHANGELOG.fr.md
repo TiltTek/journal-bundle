@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9c11641d057279a121110cbb94a17841c021d16e34528aa9be42a0a2b032b92c -->
+<!-- phil-dev source-sha256=9d8232c281f96c923e230340b57005b085fc5824c5cc2a4116d8510e2bed7961 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `tilttek/journal-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-29
+
+### Sécurité
+
+- Sur MySQL et MariaDB, les entrées d'un auteur ne sont plus exportées ni effacées avec celles d'un auteur dont
+  l'identifiant ne diffère que par des espaces finales, que ces bases ignorent : les longueurs sont comparées aussi. Il
+  n'y a pas de migration.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
 
 ## 0.2.0-alpha - 2026-12-16
 
